@@ -85,7 +85,7 @@ const DISEASES = [
   {
     title: "Myopic maculopathy",
     src: "/parent-education/myopic-maculopathy.jpg",
-    alt: "Clinic photo of macular damage at the center of the retina",
+    alt: "Fundus photo of myopic maculopathy, with pale areas of macular atrophy",
   },
 ];
 
@@ -253,10 +253,11 @@ export function ParentMyopiaGuide() {
             summary. Outdoor time: Rose KA, et al.{" "}
             <em>Ophthalmology.</em> 2008;115:1279–1285. Near work and lighting
             are reviewed in Wolffsohn JS, et al. <em>Cont Lens Anterior Eye.</em>{" "}
-            2016;39:106–116. Photos are stills from Guildford Eye Clinic footage:
-            optic nerve, a retinal detachment, and macular damage. Coral figures
-            are myopic family members. Treating myopia early is about slowing
-            eye growth, not only clearing up distance blur.
+            2016;39:106–116. Glaucoma and retinal detachment photos are stills
+            from Guildford Eye Clinic footage. The maculopathy photo shows
+            macular atrophy in a highly myopic eye. Coral figures are myopic
+            family members. Treating myopia early is about slowing eye growth,
+            not only clearing up distance blur.
           </p>
         </div>
       </div>
