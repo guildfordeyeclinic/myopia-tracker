@@ -1,15 +1,91 @@
+const MYOPIC = "#e07a5f";
+const CLEAR = "#334155";
+
+function Person({
+  x,
+  color,
+  small = false,
+}: {
+  x: number;
+  color: string;
+  small?: boolean;
+}) {
+  const head = small ? 7 : 9;
+  const bodyW = small ? 16 : 22;
+  const bodyH = small ? 16 : 22;
+  const y = small ? 28 : 8;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle cx={bodyW / 2} cy={head} r={head} fill={color} />
+      <rect
+        x={0}
+        y={head * 2 + 2}
+        width={bodyW}
+        height={bodyH}
+        rx={bodyW / 2}
+        fill={color}
+      />
+    </g>
+  );
+}
+
+function Family({
+  left,
+  right,
+  child,
+}: {
+  left: string;
+  right: string;
+  child: string;
+}) {
+  return (
+    <svg viewBox="0 0 78 62" className="mx-auto h-14 w-full" aria-hidden>
+      <Person x={4} color={left} />
+      <Person x={30} color={right} />
+      <Person x={54} color={child} small />
+    </svg>
+  );
+}
+
 const GENETICS = [
   {
     odds: "1 in 2",
     who: "Both parents are myopic",
+    left: MYOPIC,
+    right: MYOPIC,
+    child: MYOPIC,
   },
   {
     odds: "1 in 3",
     who: "One parent is myopic",
+    left: MYOPIC,
+    right: CLEAR,
+    child: CLEAR,
   },
   {
     odds: "1 in 4",
     who: "Neither parent is myopic",
+    left: CLEAR,
+    right: CLEAR,
+    child: CLEAR,
+  },
+];
+
+const DISEASES = [
+  {
+    title: "Glaucoma",
+    src: "/parent-education/glaucoma.jpg",
+    alt: "Clinic photo of an optic nerve, the part of the eye damaged in glaucoma",
+  },
+  {
+    title: "Retinal detachment",
+    src: "/parent-education/retinal-detachment.jpg",
+    alt: "Clinic photo of a retina lifting off, as in a retinal detachment",
+  },
+  {
+    title: "Myopic maculopathy",
+    src: "/parent-education/myopic-maculopathy.jpg",
+    alt: "Clinic photo of macular damage at the center of the retina",
   },
 ];
 
@@ -86,7 +162,8 @@ export function ParentMyopiaGuide() {
                   key={item.odds}
                   className="rounded-xl bg-slate-50 px-2 py-3 text-center"
                 >
-                  <p className="text-lg font-bold text-teal-800 sm:text-xl">
+                  <Family left={item.left} right={item.right} child={item.child} />
+                  <p className="mt-1 text-lg font-bold text-teal-800 sm:text-xl">
                     {item.odds}
                   </p>
                   <p className="mt-1 text-xs leading-snug text-slate-600">
@@ -127,7 +204,21 @@ export function ParentMyopiaGuide() {
             They describe groups of people, not one child.
           </p>
         </div>
-        <div className="overflow-x-auto px-5 py-4">
+        <ul className="grid gap-4 px-5 py-5 sm:grid-cols-3">
+          {DISEASES.map((item) => (
+            <li key={item.title} className="text-center">
+              <img
+                src={item.src}
+                alt={item.alt}
+                className="mx-auto h-40 w-40 rounded-full object-cover shadow-sm ring-1 ring-slate-200"
+              />
+              <p className="mt-2 text-sm font-semibold text-slate-900">
+                {item.title}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div className="overflow-x-auto px-5 pb-4">
           <table className="w-full min-w-[520px] border-collapse text-sm">
             <caption className="sr-only">
               Higher lifetime risk of glaucoma, retinal detachment, and myopic
@@ -162,8 +253,10 @@ export function ParentMyopiaGuide() {
             summary. Outdoor time: Rose KA, et al.{" "}
             <em>Ophthalmology.</em> 2008;115:1279–1285. Near work and lighting
             are reviewed in Wolffsohn JS, et al. <em>Cont Lens Anterior Eye.</em>{" "}
-            2016;39:106–116. Treating myopia early is about slowing eye growth,
-            not only clearing up distance blur.
+            2016;39:106–116. Photos are stills from Guildford Eye Clinic footage:
+            optic nerve, a retinal detachment, and macular damage. Coral figures
+            are myopic family members. Treating myopia early is about slowing
+            eye growth, not only clearing up distance blur.
           </p>
         </div>
       </div>
