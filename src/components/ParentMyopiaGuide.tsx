@@ -1,48 +1,28 @@
 const MYOPIC = "#e07a5f";
 const CLEAR = "#334155";
 
-function Person({
-  x,
-  color,
-  small = false,
-}: {
-  x: number;
-  color: string;
-  small?: boolean;
-}) {
-  const head = small ? 7 : 9;
-  const bodyW = small ? 16 : 22;
-  const bodyH = small ? 16 : 22;
-  const y = small ? 28 : 8;
+function Kid({ x, color }: { x: number; color: string }) {
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <circle cx={bodyW / 2} cy={head} r={head} fill={color} />
-      <rect
-        x={0}
-        y={head * 2 + 2}
-        width={bodyW}
-        height={bodyH}
-        rx={bodyW / 2}
-        fill={color}
-      />
+    <g transform={`translate(${x} 0)`}>
+      <circle cx={7} cy={7} r={6} fill={color} />
+      <rect x={0} y={15} width={14} height={16} rx={7} fill={color} />
     </g>
   );
 }
 
-function Family({
-  left,
-  right,
-  child,
-}: {
-  left: string;
-  right: string;
-  child: string;
-}) {
+/** One coral child out of `count` children — the pictured chance. */
+function Kids({ count }: { count: number }) {
+  const step = 16;
+  const width = count * step;
   return (
-    <svg viewBox="0 0 78 62" className="mx-auto h-14 w-full" aria-hidden>
-      <Person x={4} color={left} />
-      <Person x={30} color={right} />
-      <Person x={54} color={child} small />
+    <svg
+      viewBox={`0 0 ${width} 32`}
+      className="mx-auto h-12 w-full"
+      aria-hidden
+    >
+      {Array.from({ length: count }, (_, i) => (
+        <Kid key={i} x={i * step + 1} color={i === 0 ? MYOPIC : CLEAR} />
+      ))}
     </svg>
   );
 }
@@ -51,23 +31,17 @@ const GENETICS = [
   {
     odds: "1 in 2",
     who: "Both parents are myopic",
-    left: MYOPIC,
-    right: MYOPIC,
-    child: MYOPIC,
+    kids: 2,
   },
   {
     odds: "1 in 3",
     who: "One parent is myopic",
-    left: MYOPIC,
-    right: CLEAR,
-    child: CLEAR,
+    kids: 3,
   },
   {
     odds: "1 in 4",
     who: "Neither parent is myopic",
-    left: CLEAR,
-    right: CLEAR,
-    child: CLEAR,
+    kids: 4,
   },
 ];
 
@@ -162,7 +136,7 @@ export function ParentMyopiaGuide() {
                   key={item.odds}
                   className="rounded-xl bg-slate-50 px-2 py-3 text-center"
                 >
-                  <Family left={item.left} right={item.right} child={item.child} />
+                  <Kids count={item.kids} />
                   <p className="mt-1 text-lg font-bold text-teal-800 sm:text-xl">
                     {item.odds}
                   </p>
@@ -255,8 +229,8 @@ export function ParentMyopiaGuide() {
             are reviewed in Wolffsohn JS, et al. <em>Cont Lens Anterior Eye.</em>{" "}
             2016;39:106–116. Glaucoma and retinal detachment photos are stills
             from Guildford Eye Clinic footage. The maculopathy photo shows
-            macular atrophy in a highly myopic eye. Coral figures are myopic
-            family members. Treating myopia early is about slowing eye growth,
+            macular atrophy in a highly myopic eye. In the family row, the coral
+            child is the one who develops myopia. Treating myopia early is about slowing eye growth,
             not only clearing up distance blur.
           </p>
         </div>
