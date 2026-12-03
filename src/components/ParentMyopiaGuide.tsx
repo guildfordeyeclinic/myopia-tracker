@@ -58,7 +58,7 @@ const DISEASES = [
   },
   {
     title: "Myopic maculopathy",
-    src: "/parent-education/myopic-maculopathy.jpg",
+    src: "/parent-education/myopic-maculopathy-fundus.jpg",
     alt: "Fundus photo of myopic maculopathy, with pale areas of macular atrophy",
   },
 ];
@@ -184,7 +184,7 @@ export function ParentMyopiaGuide() {
               <img
                 src={item.src}
                 alt={item.alt}
-                className="mx-auto h-40 w-40 rounded-full object-cover shadow-sm ring-1 ring-slate-200"
+                className="mx-auto h-40 w-40 rounded-full bg-black object-cover object-center shadow-sm ring-1 ring-slate-200"
               />
               <p className="mt-2 text-sm font-semibold text-slate-900">
                 {item.title}
